@@ -1,0 +1,217 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+%\usepackage[latin1]{inputenc}  
+
+     
+\sloppy
+
+\title{Uma Análise Comparativa de Feedbacks Automatizados em Ambientes de Aprendizagem Baseada em Projetos}
+
+\author{Silas Hoffmann Reis Viana\inst{1}, Arthur Carvalho Rodrigues\inst{1} }
+
+
+\address{Instituto de Ciências Exatas e Informática -- Pontifícia Universidade Católica de Minas Gerais\\
+  (PUC-MG)\\
+    CEP: 30535-901 -- Belo Horizonte -- MG -- Brazil
+}
+
+\begin{document} 
+
+\maketitle
+
+\begin{abstract}
+  \textit{Teaching in large classes and hybrid formats poses challenges to student engagement and the provision of rapid, individualized feedback, which is essential for developing practical skills. This paper presents a comparative analysis of the Autograder system as a support tool for Project-Based Learning (PjBL) in a Web Interface Development course. The methodology involved 41 students and evaluated the effectiveness of different feedback modalities: no report, standard automated report, and Artificial Intelligence-assisted report (GPT-4). The results revealed that automated feedback was widely preferred over the absence of reports, promoting greater autonomy and confidence. However, the preference between models with and without AI proved to be divided; while AI offers contextualization, a portion of students preferred the technical objectivity of standard reports, even adopting strategies to accelerate token consumption. From the faculty perspective, the tool proved essential, positively impacting the routine by optimizing class management and reducing grading overload. It is concluded that automation is vital for feedback scalability, but the integration of generative models requires configuration and usability adjustments to fully meet student preferences.}
+\end{abstract}
+     
+\begin{resumo}
+
+O ensino em turmas numerosas e formatos híbridos impõe desafios ao engajamento e à oferta de \textit{feedbacks} rápidos e individualizados, essenciais para a formação de competências práticas. Este artigo apresenta uma análise comparativa do uso do sistema Autograder como ferramenta de suporte à Aprendizagem Baseada em Projetos (PjBL) na disciplina de Desenvolvimento de Interfaces Web. A metodologia envolveu 41 estudantes e avaliou a eficácia de diferentes modalidades de retorno: sem relatório, com relatório automatizado padrão e com relatório assistido por Inteligência Artificial (GPT-4). Os resultados demonstraram que o feedback automatizado é amplamente preferido à ausência de relatórios, promovendo maior autonomia e confiança. Contudo, a preferência entre os modelos com e sem IA mostrou-se dividida; enquanto a IA oferece contextualização, parte dos alunos preferiu a objetividade técnica dos relatórios padrão, chegando a adotar estratégias para acelerar o consumo de \textit{tokens}. Sob a ótica docente, a ferramenta demonstrou-se essencial, impactando positivamente a rotina ao otimizar a gestão da turma e reduzir a sobrecarga de correções. Conclui-se que a automação é vital para a escalabilidade do feedback, mas a integração de modelos generativos exige ajustes de configuração e usabilidade para atender plenamente às preferências discentes.
+
+\end{resumo}
+
+\section{Introdução}
+
+Iniciativas de capacitação realizadas em formato online ou híbrido e com turmas numerosas vêm se tornando comuns. Um desafio recorrente nesse cenário está na dificuldade de engajamento e retenção dos alunos, bem como na dificuldade em oferecer \textit{feedbacks} rápidos e individualizados, fruto do distanciamento entre aluno e professor. Isso compromete a qualidade do aprendizado, especialmente em atividades que envolvem a formação de competências práticas. Para tratar esse desafio, é fundamental que as iniciativas fomentem a criação de comunidades que gerem um sentimento de pertencimento, associem propósitos legítimos ao processo de aprendizado e apliquem tecnologias que apoiem o ensino.
+
+Neste trabalho, apresentamos uma metodologia que se constitui em uma jornada de aprendizagem que trata dessas questões, destacando a aplicação de um sistema de autocorreção (Autograder) com foco pedagógico, capaz de oferecer retorno imediato e personalizado, promovendo autonomia, engajamento e aprendizagem contínua.
+
+As iniciativas baseadas nessa metodologia se estruturam em projetos completos, divididos em atividades com entregas bem definidas. O Autograder analisa as entregas dos alunos nas atividades propostas com base em um conjunto de critérios de correção estabelecidos previamente. A cada critério, estão associados conteúdos de apoio que servem de orientação ao processo de aprendizado. O resultado da avaliação automática é um relatório que pontua cada uma das questões, identificando erros e acertos e atribuindo uma nota final para cada aluno. Nesse relatório, o estudante consegue identificar seus pontos de melhoria com a devida orientação para o progresso. A agilidade na geração de \textit{feedbacks} permite que o aluno se mantenha focado na atividade, o que gera alto engajamento.
+
+O sistema conta com um conjunto extensível de módulos de autocorreção que, por sua vez, possuem critérios abrangentes e predefinidos com base nas características de entregas típicas em projetos. Dessa forma, o responsável pelo processo escolhe os módulos a serem utilizados e configura, de forma simplificada, os critérios que se aplicam a cada atividade específica, com seu respectivo peso na nota.
+
+Para dar visibilidade ao aproveitamento da turma e apoiar a gestão da iniciativa na totalidade, o sistema fornece um relatório consolidado com erros mais comuns e média de notas, minimizando o trabalho de análise e a consequente sobrecarga dos docentes envolvidos no processo.
+
+Foram conduzidas duas jornadas utilizando a metodologia mencionada, contando com o sistema de autocorreção e a participação de 41 alunos. Foi realizada uma pesquisa por meio de formulário online, utilizando o método \textit{Likert}, que levantou a percepção dos participantes no processo. A experiência geral dos estudantes no uso da ferramenta de autocorreção teve nota média de 4,11 em 5. A motivação para continuidade no processo de aprendizado foi avaliada com nota média de 4,44 em 5. Com isso, observa-se que o Autograder tem contribuído de forma efetiva para o processo de aprendizagem, mitigando problemas comuns em iniciativas baseadas em projetos (PjBL).
+
+Diante desses resultados promissores, este artigo tem como objetivo analisar aprofundadamente os impactos da utilização do sistema Autograder no processo de aprendizagem, investigando sua influência no engajamento dos estudantes, na percepção de autonomia e na eficácia do \textit{feedback} para o desenvolvimento de competências práticas em um ambiente online.
+
+\subsection{Objetivos}
+
+Analisar os impactos de um sistema de autocorreção (Autograder) como ferramenta de suporte computacional à metodologia de \textbf{Project Based Learning} (PjBL), investigando sua eficácia na automação do \textit{feedback}, na promoção do engajamento estudantil e na otimização da gestão docente em um ambiente de ensino online.
+
+\subsubsection{Objetivos específicos}
+
+Os objetivos específicos deste projeto são:
+\begin{enumerate}
+    \item Descrever a arquitetura do sistema Autograder e sua integração a uma jornada de aprendizagem estruturada sob os princípios de (PjBL)
+    \item Avaliar a percepção dos estudantes sobre a qualidade e a relevância do \textit{feedback} automatizado como instrumento de apoio para a resolução dos problemas e entregas definidos no escopo dos projetos
+    \item Correlacionar o uso do \textit{feedback} imediato do Autograder com os níveis de motivação e engajamento dos alunos, elementos críticos para o sucesso em metodologias ativas como o PjBL.
+    \item Analisar os relatórios consolidados gerados pelo sistema como uma ferramenta de suporte à decisão para o corpo docente, permitindo a identificação de gargalos de aprendizagem e a gestão eficiente de turmas numerosas em um contexto de PjBL
+    \item Discutir a viabilidade e os desafios da aplicação do Autograder como modelo escalável para a avaliação formativa em iniciativas de educação que adotam a Aprendizagem Baseada em Projeto. 
+\end{enumerate}
+
+
+\section{Revisão bibliográfica}
+
+A revisão bibliográfica desta pesquisa examina como a Aprendizagem Baseada em Projetos (\textit{Project-Based Learning} – PjBL) tem sido apoiada por tecnologias de automação e, mais recentemente, por modelos de linguagem de grande escala, no intuito de aprimorar processos avaliativos e formativos. Diferentes estudos exploram desde os fundamentos pedagógicos do PjBL até a eficácia de sistemas automáticos de \textit{feedback}, passando pelas contribuições de técnicas contemporâneas de Inteligência Artificial para geração de relatórios personalizados, suporte à autorregulação e mediação cognitiva dos estudantes. Ao integrar evidências teóricas, técnicas e empíricas, este capítulo estabelece as bases para compreender como modalidades de \textit{feedback} tradicionais, automatizadas e assistidas por IA generativa influenciam a aprendizagem em contextos de desenvolvimento de projetos, especialmente em ambientes digitais ou híbridos.
+
+\subsection{Referencial Teórico}
+
+A PjBL constitui uma abordagem educacional de longo prazo que estimula o desenvolvimento do estudante por meio da aplicação prática dos conceitos aprendidos em sala. Ao envolver os alunos em situações reais de resolução de problemas, essa metodologia de ensino favorece a compreensão profunda de princípios teóricos e estimula o raciocínio necessário para planejar, articular estratégias e executar projetos de forma autônoma e contextualizada.
+
+Entretanto, apesar dos benefícios aparentes desse modelo de ensino, algumas observações apontadas por \cite{Pucher2011} e \cite{Blumenfeld01061991} são importantes de serem consideradas. Entre elas, destacam-se a desordem relatada pelos alunos na articulação das tarefas propostas, ocasionada por diretrizes pouco claras, e a percepção de subjetividade na avaliação por parte dos professores. Outro aspecto crítico refere-se à limitação nas interações entre alunos e docentes, uma vez que muitos estudantes relutam em tirar dúvidas por receio de constrangimento. Além disso, dificuldades na condução de projetos são recorrentes quando os conteúdos ainda não foram suficientemente aprofundados, sobretudo nas etapas iniciais das atividades.
+
+Do ponto de vista docente, conforme relatado por \cite{Blumenfeld01061991}, a implementação do método exige ampliação do conhecimento, organização detalhada e elevado comprometimento, devido à complexidade inerente ao acompanhamento dos projetos. O autor também enfatiza a importância de abordagens individualizadas capazes de considerar diferenças pessoais, motivações e estratégias cognitivas dos estudantes. Adicionalmente, fatores como eficácia do professor, gestão do tempo e criação de espaços para reflexão sobre a prática configuram variáveis essenciais para o sucesso do processo formativo.
+
+O estudo de \cite{Pucher2011} destaca benefícios importantes relacionados à metodologia, como o desenvolvimento de habilidades socioemocionais, competências de trabalho em equipe e noções de gerenciamento de projetos. Ao aproximar os estudantes de problemas reais encontrados no mercado profissional, o PjBL favorece a transição entre teoria e prática. No contexto do ensino online, \cite{O’Connor02072024} aponta que a flexibilidade desse ambiente favorece a organização das tarefas, porém, limitações de comunicação podem comprometer o andamento dos projetos. Assim, modelos híbridos surgem como alternativa promissora ao integrar as vantagens do ambiente digital com a interação presencial.
+
+\subsubsection{Feedback e sua Relevância no PjBL}
+
+O uso de \textit{feedback} no processo de aprendizagem constitui outro eixo central discutido na literatura. Estudos investigam sua estruturação, frequência e adequação a diferentes contextos educacionais. Segundo \cite{hattie2007power}, o impacto do tempo de retorno do \textit{feedback} é particularmente relevante: respostas imediatas podem, em alguns casos, prejudicar a autorregulação do aluno ao reduzir o engajamento na reflexão crítica sobre suas próprias soluções. Entretanto, quando a tarefa apresenta maior complexidade, o \textit{feedback} imediato pode atuar como um direcionamento útil, especialmente quando o estudante enfrenta dificuldades. Além disso, esse tipo de retorno rápido pode funcionar como fator motivacional importante para a continuidade do trabalho.
+
+Em uma análise abrangente sobre ferramentas automáticas de \textit{feedback}, realizada por \cite{CAVALCANTI2021100027}, foi identificado que 65,07\% dos estudos apontam melhora no desempenho dos estudantes com o uso desse tipo de suporte. Além disso, 53,96\% revelam evidências de que o \textit{feedback} automático reduz a carga de trabalho dos professores, e 82,53\% mostram que não há vantagem significativa de relatórios manuais em comparação a relatórios automáticos. As tecnologias utilizadas para a geração desses relatórios incluem comparações automáticas entre respostas e soluções esperadas, \textit{dashboards} analíticos e técnicas de Processamento de Linguagem Natural.
+
+Apesar desses resultados, alguns problemas são observados, como o uso insuficiente de fundamentos da pesquisa educacional e o foco excessivo nos alunos, deixando de considerar adequadamente o papel dos instrutores. Consequentemente, \cite{CAVALCANTI2021100027} recomenda o desenvolvimento de ferramentas que atendam também às necessidades dos professores, a análise da qualidade dos \textit{feedbacks} produzidos e a adoção de métodos de \textit{Geração de Linguagem Natural} para aprimorar a elaboração de retornos automáticos.
+
+A literatura também discute vantagens e limitações dessas tecnologias no contexto educacional. Entre os pontos positivos apontados por \cite{hahn2021systematic}, destaca-se a possibilidade de escalar o número de alunos atendidos sem depender de uma expansão proporcional do corpo docente, além da melhoria da experiência de aprendizagem. Contudo, existem desvantagens significativas: sistemas automáticos podem desestimular respostas criativas que não estejam previstas nas soluções padrão e, em alguns casos, induzir os alunos a focarem apenas em “acertar a resposta”, o que pode levar ao compartilhamento de soluções e à redução do aprendizado conceitual. Ainda assim, \cite{hahn2021systematic} argumenta que tais tecnologias desempenham papel importante na democratização e ampliação do acesso à educação.
+
+\subsection{Trabalhos Relacionados}
+
+A literatura recente sobre o uso de Inteligência Artificial (IA) em contextos educacionais destaca dois eixos fundamentais para a compreensão do presente estudo: personalização e explicabilidade da IA, e utilização de relatórios automatizados em ambientes de PjBL. \cite{conati2021toward} apresentam um estudo pioneiro sobre \textit{Explainable Artificial Intelligence} (XAI) aplicada a Sistemas Tutores Inteligentes, demonstrando que explicações personalizadas aumentam a confiança, a percepção de utilidade e a intenção de uso dos estudantes, sendo moduladas por traços individuais como \textit{Need for Cognition}, \textit{Conscientiousness} e \textit{Reading Proficiency}. Esse trabalho fornece a base teórica para compreender como relatórios e orientações gerados por sistemas inteligentes podem ser adaptados ao perfil de aprendizagem dos usuários, sustentando o papel da interpretabilidade nos ambientes educacionais baseados em IA.
+
+No contexto de aprendizagem colaborativa e \textit{feedback} entre pares, \cite{sajadi2024harnessing} propõem o uso de modelos de linguagem avançados, especificamente o GPT-4, para sintetizar e aprimorar comentários entre colegas em PjBL. O estudo introduz os \textit{AI-summarized Performance Feedback Reports} (AI-PFRs), que tornam a orientação mais construtiva, relevante e acionável, além de filtrar observações inadequadas. Essa abordagem demonstra que modelos generativos podem automatizar relatórios formativos, promovendo uma comunicação mais objetiva e produtiva entre estudantes em projetos de equipe.
+
+Seguindo essa mesma linha, \cite{kusam2024generative} apresentam uma ferramenta para geração de recomendações automatizadas em PjBL que combina três técnicas: \textit{fine-tuning do ChatGPT} com dados reais de feedback, uso de informações específicas de curso para contextualização e integração de serviços externos especializados. A pesquisa mostra que essa configuração aprimorada supera o desempenho de versões genéricas do modelo em tarefas relacionadas à orientação em projetos. Essa contribuição é relevante para o presente trabalho por propor mecanismos comparativos e técnicos de adaptação de modelos de linguagem ao contexto de PjBL, permitindo mensurar a eficácia de diferentes modalidades de retorno automatizado.
+
+No campo da escrita e revisão textual, \cite{chan2024generative} analisam o impacto de comentários gerados por IA sobre a qualidade de ensaios acadêmicos produzidos por estudantes universitários. O estudo, conduzido por meio de um ensaio controlado randomizado, revelou melhorias significativas na qualidade dos textos, maior engajamento e motivação dos alunos, bem como reações emocionais diversas aos retornos automatizados. Tais resultados reforçam que ferramentas baseadas em IA podem efetivamente aprimorar o desempenho acadêmico, ao mesmo tempo em que apontam a importância de avaliar fatores subjetivos, como percepção, confiança e aceitação dos usuários.
+
+Por outro lado, pesquisas como a de \cite{ruiz2025role} exploram a percepção docente sobre o uso de sistemas inteligentes em PjBL, destacando benefícios como personalização da aprendizagem, suporte contínuo e aumento da motivação dos alunos. Contudo, também ressaltam desafios práticos, como limitações técnicas, infraestrutura e necessidade de capacitação pedagógica. Essa perspectiva institucional é essencial para compreender as barreiras à implementação de ferramentas automatizadas em larga escala, especialmente em contextos que exigem acompanhamento próximo de múltiplos grupos de trabalho.
+
+Ao mais amplo, um estudo sobre integração pedagógica de IA em PjBL \cite{amiruddin2025integrating} enfatiza que tecnologias generativas podem promover habilidades do século XXI, como criatividade, colaboração e pensamento crítico, quando integradas de forma orientada e com suporte docente. Esses trabalhos reforçam que relatórios gerados por sistemas inteligentes devem ser compreendidos não apenas como instrumentos avaliativos, mas como recursos de mediação cognitiva, capazes de orientar e engajar os estudantes durante o processo investigativo.
+
+Ao cruzar as evidências, observa-se uma complementaridade entre teoria, técnica e aplicação. O trabalho de \cite{conati2021toward} fornece fundamentos teóricos sobre personalização e interpretabilidade, \cite{sajadi2024harnessing} mostram como modelos de linguagem podem gerar relatórios aprimorados entre pares e \cite{kusam2024generative} oferecem um modelo técnico de adaptação contextual. Juntos, esses estudos formam uma base sólida para comparar diferentes tipos de retorno automatizado, evidenciando que a eficácia depende tanto da qualidade do modelo quanto da adequação pedagógica do contexto.
+
+Paralelamente, as pesquisas empíricas sobre efeitos educacionais, como as de \cite{chan2024generative} e \cite{ruiz2025role}, indicam que o impacto dessas tecnologias vai além do desempenho acadêmico, abrangendo engajamento, percepção e aceitação docente. Essa constatação é fundamental para a análise comparativa de modalidades de feedback, que busca não apenas mensurar resultados objetivos, mas também avaliar a experiência dos usuários e a viabilidade pedagógica das soluções.
+
+Por fim, todos os estudos analisados apontam para a necessidade de personalização, transparência e integração contextual nos sistemas de retorno automatizado. A combinação de explicabilidade (XAI), relatórios gerados por modelos de linguagem e adaptação pedagógica apresenta-se como um caminho promissor para aperfeiçoar a aprendizagem baseada em projetos. No entanto, persistem desafios relacionados à ética, viés, formação docente e sustentabilidade técnica, os quais devem ser considerados na formulação de abordagens comparativas e híbridas, como a que propomos nesta pesquisa.
+
+
+\section{Metodologia} \label{sec:firstpage}
+
+A metodologia deste estudo foi estruturada para descrever, de forma sistemática, a concepção, implementação e avaliação da ferramenta Autograder, utilizada no ambiente acadêmico em que o estudo foi conduzido. São apresentados os procedimentos adotados desde a análise inicial do projeto pedagógico até a definição da arquitetura do sistema, das estratégias de \textit{feedback} e das medidas de prevenção a alucinações em modelos de linguagem.
+
+Em seguida, detalham-se o cronograma das atividades, o fluxo de execução dos testes, os tipos de relatórios avaliativos empregados e a organização dos dados coletados ao longo das semanas de acompanhamento. Por fim, descrevem-se os métodos utilizados para coleta, classificação e interpretação das informações provenientes do desempenho dos alunos, dos registros gerados pelo sistema e dos questionários aplicados ao término da intervenção.
+
+\subsection{Arquitetura e estratégias de abordagem}
+
+Os testes foram conduzidos na disciplina de Desenvolvimento de Interfaces Web (DIW), ofertada no curso de Engenharia de Software da Pontifícia Universidade Católica de Minas Gerais (PUC Minas). A estrutura da disciplina combina conteúdos gravados com atividades práticas orientadas por um projeto desenvolvido de forma incremental ao longo das semanas, aproximando-se da abordagem proposta pelo PjBL.
+
+Para garantir maior clareza nas etapas iniciais, o tema do sistema web a ser implementado foi previamente definido pelo professor, permitindo que os estudantes direcionassem suas decisões arquiteturais desde o início. Todo o desenvolvimento foi realizado individualmente, sem formação de equipes, o que facilitou a análise dos resultados produzidos por cada participante.
+
+As atividades foram disponibilizadas aos alunos na plataforma Canvas, utilizada pela PUC Minas, enquanto as entregas deveriam ser realizadas no GitHub, devido à organização da turma via GitHub Classroom. As correções foram processadas automaticamente pelo GitHub Actions, por meio da ferramenta Autograder. A geração de relatórios aprimorados utilizou o modelo GPT-4, disponibilizado pela OpenAI. O fluxograma das interações entre alunos, professor e sistemas está representado na (Figura~\ref{fig:Fig1}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{imagem/Fluxo_de_interacao.png}
+\caption{Fluxo de interação do Autograder}
+\label{fig:Fig1}
+\end{figure}
+
+A (Figura~\ref{fig:Fig2}) apresenta a arquitetura geral da solução empregada no Autograder, ilustrando seus módulos e o fluxo interno de execução. As configurações e critérios de correção definidos pelo professor são utilizados no módulo de correção e consultados posteriormente pelo módulo de \textit{feedback} para a construção do relatório formativo entregue ao estudante.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{imagem/Arquitetura_de_solucao.png}
+\caption{Arquitetura de Solução}
+\label{fig:Fig2}
+\end{figure}
+
+Para abranger diferentes tipos de atividade, o Autograder utiliza um mecanismo de organização baseado em uma árvore de critérios (\textit{CriteriaTree}), que estrutura a lógica de correção das entregas. Essa abordagem permite definir tipos de avaliação, pesos e critérios específicos, tornando o processo mais robusto e flexível.
+
+O módulo de correção consulta a \textit{CriteriaTree} para execução dos testes e distribuição dos pesos de pontuação. Após essa etapa, o módulo de \textit{feedback} analisa a estrutura da árvore e os resultados obtidos em cada teste, construindo o retorno correspondente ao aluno.
+
+O módulo de correção é baseado exclusivamente em testes funcionais definidos previamente, sem participação de modelos de IA. Caso a configuração da atividade inclua o uso de GPT-4, sua aplicação ocorre apenas no módulo de \textit{feedback}, com o objetivo de aprimorar a clareza, contextualização e qualidade do relatório formativo.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{imagem/CriteriaTree.png}
+\caption{Árvore de Critérios}
+\label{fig:Fig3}
+\end{figure}
+
+A (Figura~\ref{fig:Fig3}) representa a \textit{CriteriaTree}, estrutura dos critérios de avaliação utilizados pelo sistema de correção do Autograder. O nó raiz corresponde à nota final do aluno após a avaliação, formada pela soma ponderada dos nós filhos.
+
+O nó raiz é subdividido em três grupos principais:
+
+\begin{itemize}
+\item \textbf{Base} – Testes de requisitos obrigatórios da tarefa, somando 100\% da pontuação principal;
+\item \textbf{Bônus} – Testes referentes a contribuições adicionais não obrigatórias, valorizando esforço extra e aprofundamento conceitual;
+\item \textbf{Penalidade} – Testes que identificam práticas inadequadas ou elementos indesejados, subtraindo pontos da nota final.
+\end{itemize}
+
+As notas são calculadas com base 100, permitindo escalonamento para outras bases quando necessário. Primeiramente, executam-se os testes de pontuação base; caso o aluno não atinja os 100 pontos, somam-se os pontos bônus, respeitando o limite máximo de 100. Em seguida, os testes de penalidade são aplicados, subtraindo-se seus valores do total obtido.
+
+\subsection{Aplicacão}
+
+O processo de aplicação dos testes se estendeu por cinco semanas. Antes disso, os estudantes realizaram atividades sem correção automática durante três semanas. A partir das semanas 4 e 5, iniciaram-se as correções automatizadas com geração de relatórios, estendendo-se até a semana 8. Os critérios de avaliação variaram semanalmente, acompanhando o escalonamento do conteúdo ministrado, e cada entrega ocorreu de forma semanal ou bi-semanal. O cronograma é apresentado na (Tabela~\ref{tab-crono}).
+
+\begin{table}[h]
+\centering
+\caption{Cronograma}
+\label{tab-crono}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Atividade} & \textbf{Semanas 4--5} & \textbf{Semana 6}       & \textbf{Semanas 7--8} \\ \hline
+Conteúdos exigidos & HTML - CSS            & HTML - CSS - Bootstrap  & HTML - CSS - JS - JSON  \\ \hline
+Tipo de Correção   & Professor             & Autograder              & Autograder    \\ \hline
+Tipo de Relatório  & Sem Relatório         & Com Relatório           & Com Relatório + IA    \\ \hline
+\end{tabular}
+\end{table}
+
+As primeiras correções das entregas apresentaram algumas inconsistências devido a testes iniciais, exigindo suporte técnico para ajustes no sistema, ponto posteriormente mencionado pelos estudantes. Inicialmente, os relatórios gerados pelo Autograder não utilizavam IA, sendo mais diretos e técnicos, conforme exemplificado na (Figura~\ref{fig:Fig4}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{imagem/FeedbackPadrao.jpeg}
+\caption{Feedback Padrão}
+\label{fig:Fig4}
+\end{figure}
+
+Nos ciclos seguintes, foi habilitada a opção de aprimoramento dos relatórios com IA (GPT-4). Essa versão fornece uma análise qualitativa e contextualizada, buscando identificar relações de causa e efeito entre erros e conceitos envolvidos. Os resultados são apresentados em linguagem mais natural e com estrutura discursiva, o que potencialmente aumenta a receptividade por parte dos alunos, como observado na (Figura~\ref{fig:Fig5}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.5\textwidth]{imagem/FeedbackIA.jpeg}
+    % Caption centralizada}
+\caption{Feedback por IA}
+\label{fig:Fig5}
+\end{figure}
+
+Ao término das atividades e organização dos dados, foi aplicado um questionário aos estudantes para avaliar suas percepções sobre as correções e os \textit{feedbacks} recebidos. O instrumento adotou escalas do tipo \textit{Likert}, facilitando a categorização das opiniões e a análise das respostas.
+
+\section{Resultados e Conclusão}
+
+O sistema Autograder foi desenvolvido com o objetivo de auxiliar o trabalho docente e fomentar o engajamento discente nas atividades práticas. A ferramenta demonstrou-se essencial, apresentando impacto significativo na rotina do professor e obtendo recepção positiva dos alunos quanto ao feedback automatizado. Comparativamente ao desenvolvimento sem suporte da ferramenta, os estudantes consideraram os relatórios automatizados superiores, pois incentivam a busca por melhores notas, facilitam a identificação de erros críticos e aumentam a confiança na resolução autônoma de tarefas.
+
+Por outro lado, foram apontadas limitações, como falhas de configuração e excessiva complexidade visual nos relatórios, além da baixa quantidade de participantes: 41 estudantes avaliados e apenas 11 opiniões relatadas após o período de experimentação. Os estudantes demonstraram preferência por \textit{feedbacks} mais diretos, sucintos e técnicos. Além disso, observou-se um comportamento estratégico por parte de alguns alunos: o envio rápido e repetitivo de tarefas visando ao esgotamento proposital dos \textit{tokens} de IA, forçando a geração subsequente de relatórios sem o uso dessa tecnologia.
+
+Em conclusão, embora haja uma clara preferência pelos modelos de feedback automatizado em detrimento da ausência de relatórios, a comparação específica entre os modelos 'com IA' e 'sem IA' apresentou opiniões divididas, não havendo consenso claro sobre a preferência geral de um sobre o outro.
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\end{document}
